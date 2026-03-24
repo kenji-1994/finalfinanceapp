@@ -1,0 +1,96 @@
+📄 index.html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financeiro</title>
+<link rel="manifest" href="manifest.json">
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#0f172a;
+  color:white;
+}
+
+.container {
+  padding:20px;
+}
+
+.card {
+  background:#1e293b;
+  padding:20px;
+  border-radius:20px;
+  margin-bottom:15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+input, select, button {
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+  border-radius:10px;
+  border:none;
+}
+
+button {
+  background:#22c55e;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.balance {
+  font-size:28px;
+}
+
+.small {
+  font-size:12px;
+  opacity:0.7;
+}
+
+.green { color:#22c55e; }
+.red { color:#ef4444; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+  <h2>Saldo da Quinzena</h2>
+  <div class="balance" id="balance"></div>
+  <div class="small" id="daily"></div>
+</div>
+
+<div class="card">
+  <h3>Adicionar gasto</h3>
+  <input id="desc" placeholder="Descrição">
+  <select id="category">
+    <option>Alimentação</option>
+    <option>Gasolina</option>
+    <option>Lazer</option>
+    <option>Outros</option>
+  </select>
+  <input id="value" type="number" placeholder="Valor">
+  <button onclick="add()">Adicionar</button>
+</div>
+
+<div class="card">
+  <h3>Status</h3>
+  <div id="status"></div>
+</div>
+
+<div class="card">
+  <h3>Histórico</h3>
+  <ul id="list"></ul>
+</div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
